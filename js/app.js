@@ -15,7 +15,7 @@ let addTaskBtnElement = document.getElementById("addTaskBtn");
 let tableElement = document.getElementById("taskTable");
 
 
-let taskList= [];
+let taskList = [];
 
 //For testing, taskList Array
 /**let taskList = [{
@@ -54,34 +54,48 @@ function addTask() {
     taskList.push(task);
     console.log(taskList);
     alert(`Task '${task.taskName}' Added successfully...`);
-    //refresh the table
-    CreateTable();
+    //h the table
+    createTableRow(task);
 }
 
-
-function CreateTable() {
+function CreateAllTableData() {
     //iterate taskList and create row for each item in array
 
     taskList.forEach(taskItem => {
-        //create tr element
-        let trElement = document.createElement("tr");
-        
-        createTableData(trElement, taskItem.taskName);
-        createTableRow(trElement, taskItem.category);
-        createTableRow(trElement, taskItem.status);
-        createTableRow(trElement, taskItem.deadline);
-        console.log(trElement);
-        //append tr element
-        tableElement.appendChild(trElement);
-
+        createTableRow(taskItem);
 
     });
 
 }
+function createTableRow(taskItem) {
+    let trElement = document.createElement("tr");
+
+    createTableData(trElement, taskItem.taskName);
+    createTableData(trElement, taskItem.category);
+    createTableData(trElement, taskItem.status);
+    createTableData(trElement, taskItem.deadline);
+
+    console.log(trElement);
+    //append tr element
+    tableElement.appendChild(trElement);
+}
+
 function createTableData(trElement, taskItem) {
     //create td element
     let tdElement = document.createElement("td");
     tdElement.innerText = taskItem;
     //append td element to tr element
     trElement.appendChild(tdElement);
+}
+/**
+    * update the staus as Overdue if deadline past the current Date/time
+ */
+
+function updateStatus(){
+    //iterate the taskList
+    taskList.forEach(taskItem => {
+        if(new Date(taskItem.deadline) > new Date()){
+            taskItem.status = "Overdue";
+        }
+    });
 }
