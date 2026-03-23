@@ -19,7 +19,8 @@
     <main>
         <section class="container">
             <h2>Add Task</h2>
-            <form action="">
+            <!-- <form action=""> page refreshes on form submit, so commenting this for now 
+                until the taskData is stored in localstorage-->
                 <div>
                     <label>Task Name</label>
                     <input id="taskName" type="text" placeholder="Please enter task name" />
@@ -39,13 +40,21 @@
                 </div>
                 <div>
                     <span>DeadLine</span>
-                    <input id="deadline" type="text" /><!-- Change it to date time picker later-->
+                    <input id="deadline" type="datetime-local" /><!-- Change it to date time picker later-->
                 </div>
                 <button id="addTaskBtn" type="submit">Add Task</button>
-            </form>
+            <!-- </form> -->
         </section>
         <section class="container">
-            <h2>Search Task</h2>
+            <h2>List Task</h2>
+            <table id="taskTable">
+                <tr>
+                <th>Task Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Due Date</th>
+            </tr>
+            </table>
         </section>
     </main>
 </body>
