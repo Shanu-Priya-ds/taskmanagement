@@ -47,13 +47,25 @@
         </section>
         <section class="container">
             <h2>Tasks</h2>
+            <div>
+             <select id="searchStatus">
+                        <option>All</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                        <option>OverDue</option>
+                    </select>
+                </div>
             <table id="taskTable" class="table">
+            <thead>
                 <tr>
                 <th>Task Name</th>
                 <th>Category</th>
                 <th>Status</th>
                 <th>Due Date</th>
             </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
             </table>
         </section>
     </main>

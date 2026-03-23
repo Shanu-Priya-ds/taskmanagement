@@ -12,7 +12,8 @@ let categoryElement = document.getElementById("category");
 let deadlineElement = document.getElementById("deadline");
 let statuselement = document.getElementById("status");
 let addTaskBtnElement = document.getElementById("addTaskBtn");
-let tableElement = document.getElementById("taskTable");
+let tableElement = document.getElementById("tableBody");
+let searchStatusElement = document.getElementById("searchStatus");
 
 
 let taskList = [];
@@ -43,10 +44,31 @@ let taskList = [];
 //Add Event Listeners
 addTaskBtnElement.addEventListener('click', () => {
     addTask();
-})
+});
+
+searchStatusElement.addEventListener('change',()=>{
+    //clear the existing table date 
+    tableElement.innerHTML="";
+    //filter the table data based on the dropddown value 
+    //For All, populate the entire list
+    if(searchStatusElement.value=="All"){
+        CreateAllTableData();
+    }else if(searchStatusElement.value=="In Progress"){//show only the inprogress tasks
+         createFilteredTable(taskList.filter(taskItem => 
+            taskItem.status=="In Progress" ? true: false));
+    }else if(searchStatusElement.value=="Completed"){//show only the completed tasks
+         createFilteredTable(taskList.filter(taskItem => 
+            taskItem.status=="Completed" ? true: false));
+    }else if(searchStatusElement.value=="OverDue"){//show only the overdue tasks
+         createFilteredTable(taskList.filter(taskItem => 
+            taskItem.status=="OverDue" ? true: false));
+    }
+      
+});
 
 //Add Task to the taskList array
 function addTask() {
+    let task={};
     task.taskName = taskNameElement.value;
     task.category = categoryElement.value;
     task.deadline = deadlineElement.value;
@@ -60,12 +82,18 @@ function addTask() {
 
 function CreateAllTableData() {
     //iterate taskList and create row for each item in array
-
+    console.log(taskList)
     taskList.forEach(taskItem => {
         createTableRow(taskItem);
 
     });
 
+}
+
+function createFilteredTable(list){
+    list.forEach(list=>{
+        createTableRow(list);
+    })
 }
 function createTableRow(taskItem) {
     let trElement = document.createElement("tr");
