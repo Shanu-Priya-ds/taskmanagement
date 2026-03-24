@@ -21,51 +21,51 @@
             <h2>Add Task</h2>
             <!-- <form action=""> page refreshes on form submit, so commenting this for now 
                 until the taskData is stored in localstorage-->
-                <div>
-                    <label>Task Name</label>
-                    <input id="taskName" type="text" placeholder="Please enter task name" />
-                </div>
-                <div>
-                    <label>Category</label>
-                    <select id="category">
-                        <option>Training</option>
-                        <option>KBA</option>
-                        <option>SBA</option>
-                        <option value="">Professional Development</option>
-                    </select>
-                </div>
-                <div>
-                    <label>Status</label>
-                    <input id="status" type="text" value="In Progress" readonly />
-                </div>
-                <div>
-                    <span>DeadLine</span>
-                    <input id="deadline" type="datetime-local" /><!-- Change it to date time picker later-->
-                </div>
-                <button id="addTaskBtn" type="submit">Add Task</button>
+            <div>
+                <label>Task Name</label>
+                <input id="taskName" type="text" placeholder="Please enter task name" />
+            </div>
+            <div>
+                <label>Category</label>
+                <select id="category">
+                    <option>Training</option>
+                    <option>KBA</option>
+                    <option>SBA</option>
+                    <option value="">Professional Development</option>
+                </select>
+            </div>
+            <div>
+                <label>Status</label>
+                <input id="status" type="text" value="In Progress" readonly />
+            </div>
+            <div>
+                <span>DeadLine</span>
+                <input id="deadline" type="datetime-local" /><!-- Change it to date time picker later-->
+            </div>
+            <button id="addTaskBtn" type="submit">Add Task</button>
             <!-- </form> -->
         </section>
         <section class="container">
             <h2>Tasks</h2>
             <div>
-             <select id="searchStatus">
-                        <option>All</option>
-                        <option>In Progress</option>
-                        <option>Completed</option>
-                        <option>OverDue</option>
-                    </select>
-                </div>
+                <select id="searchStatus">
+                    <option>All</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                    <option>OverDue</option>
+                </select>
+            </div>
             <table id="taskTable" class="table">
-            <thead>
-                <tr>
-                <th>Task Name</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Due Date</th>
-            </tr>
-            </thead>
-            <tbody id="tableBody">
-            </tbody>
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
             </table>
         </section>
     </main>

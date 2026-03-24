@@ -98,19 +98,22 @@ function createFilteredTable(list){
 function createTableRow(taskItem) {
     let trElement = document.createElement("tr");
 
-    createTableData(trElement, taskItem.taskName);
-    createTableData(trElement, taskItem.category);
-    createTableData(trElement, taskItem.status);
-    createTableData(trElement, taskItem.deadline);
+    createTableData(trElement, taskItem.taskName, false);
+    createTableData(trElement, taskItem.category, false);
+    createTableData(trElement, taskItem.status, true);
+    createTableData(trElement, taskItem.deadline, false);
 
     console.log(trElement);
     //append tr element
     tableElement.appendChild(trElement);
 }
 
-function createTableData(trElement, taskItem) {
+function createTableData(trElement, taskItem, isContentEditable) {
     //create td element
     let tdElement = document.createElement("td");
+    if(isContentEditable){
+        tdElement.setAttribute("contenteditable", true);
+    }
     tdElement.innerText = taskItem;
     //append td element to tr element
     trElement.appendChild(tdElement);
@@ -127,3 +130,45 @@ function updateStatus(){
         }
     });
 }
+
+//add event listener to the td
+tableElement.addEventListener("click", (e)=>{
+    //console.log(e.target);
+    
+    //1.skip this event listener for other table data.
+    if(e.target.cellIndex!=2) return;
+    
+    console.log("inside table body event listener");
+    console.log(e);
+    console.log(e.target.firstChild.data);
+    
+    //2.change the status data to empty , to update it to dropdown
+    e.target.innerHTML="";
+    
+   //change the status to dropdown
+  
+   //3. Create dropdown element with the status.
+    let optionValues = ["In Progress", "Completed", "OverDue"]; 
+    let selectElement = document.createElement("select");
+    optionValues.forEach((value) => {
+        let optionElement = document.createElement("option");
+        optionElement.value = value;
+        optionElement.textContent = value;
+        selectElement.appendChild(optionElement);
+    });
+    //4. append the dropdwon to selected td
+    e.target.appendChild(selectElement);
+
+    //5.Add event listener for dropdown change
+    selectElement.addEventListener('change',()=>{
+        //update in UI
+         e.target.innerHTML=selectElement.value;
+         let taskName = e.target.parentElement.firstChild.innerHTML;
+         //update the arrayList, so that filter and refresh table works.
+         let taskObj = taskList.find(taskItem => taskItem.taskName===taskName);
+         taskObj.status = selectElement.value;
+    })
+     
+   
+})
+
